@@ -1,0 +1,8 @@
+@import './mediaQueries';
+
+@import './base'; // _base.scss --> değişkenleri buradan alıyor
+@import './cards';
+@import './header'; // _header.scss --> değişkenler burada kullanılıyor
+@import './navigation';
+@import './products';
+@import './footer';

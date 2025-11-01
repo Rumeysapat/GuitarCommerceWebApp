@@ -1,0 +1,45 @@
+.footer {
+  font-size: 2rem;
+  color: $color-white-transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: $color-primary-light;
+  border-top: 1px solid $color-white-transparent;
+  padding: 2rem 0;
+
+  // Footer içindeki her elemanın arası açılsın (sonuncu hariç)
+  &__item:not(:last-child) {
+    margin-right: 3rem;
+  }
+
+  &__item {
+    position: relative;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    // Hover efekti
+    &:hover {
+      transform: translateY(-0.3rem); // Yukarı doğru hafif hareket
+      &::after {
+        width: 100%; // Çizgi tam genişliğe gelsin
+        left: 0;
+        transform: translateX(0);
+      }
+    }
+
+    // Alt çizgi
+    &::after {
+      content: '';
+      display: block;
+      height: 0.3rem;
+      width: 0; // Başlangıçta görünmez
+      background-color: $color-white;
+      position: absolute;
+      left: 50%; // Ortadan başlasın
+      bottom: -0.5rem;
+      transition: all 0.3s ease;
+      transform: translateX(-50%); // Ortalamayı düzelt
+    }
+  }
+}

@@ -1,0 +1,106 @@
+.nav {
+  position: fixed;
+  top: 3rem;
+  right: 2rem;
+  width: 40px;
+  height: 30px;
+  z-index: 1000;
+
+  &__checkbox {
+    display: none;
+  }
+
+  &__checkbox-label {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    position: relative;
+  }
+
+  &__icon {
+    display: block;
+    width: 100%;
+    height: 4px;
+    background-color: white;
+    position: relative;
+    transition: all 0.3s ease;
+    z-index: 1000;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 4px;
+      background-color: white;
+      left: 0;
+      transition: all 0.3s ease;
+    }
+
+    &::before {
+      top: -10px;
+    }
+    &::after {
+      top: 10px;
+    }
+  }
+
+  /* Checkbox işaretlendiğinde X animasyonu */
+  &__checkbox:checked + &__checkbox-label .nav__icon {
+    background-color: transparent;
+  }
+
+  &__checkbox:checked + &__checkbox-label .nav__icon::before {
+    top: 0;
+    transform: rotate(45deg);
+  }
+
+  &__checkbox:checked + &__checkbox-label .nav__icon::after {
+    top: 0;
+    transform: rotate(-45deg);
+  }
+
+  &__checkbox:checked ~ &__background {
+    transform: translateY(0);
+  }
+
+  &__background {
+    width: 100vw;
+    height: 100vh;
+    background-color: $color-primary;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 0;
+    transform: translateY(-100vh);
+    transition: all 0.5s cubic-bezier(0.19, 1.02, 0.96, 0.86);
+  }
+
+  &__menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    font-size: 3.5rem;
+    color: $color-white-transparent;
+  }
+  &__menu-list {
+    list-style: none;
+    text-align: center;
+    line-height: 7rem;
+  }
+  &__menu-link {
+    text-decoration: none;
+    display: block;
+    min-width: 25rem;
+    cursor: pointer;
+    color: $color-white;
+    border-radius: $button-border-radius;
+    transition: all 2s;
+    &:hover {
+      color: $color-primary;
+      background-color: $color-white;
+    }
+  }
+}
